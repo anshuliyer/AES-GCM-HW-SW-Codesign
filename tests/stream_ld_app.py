@@ -216,8 +216,8 @@ def main():
 
     payload = iv + ct + tag
 
-    if len(payload) == 0 or len(payload) > 1024:
-        print(f"Error: Payload size {len(payload)} bytes exceeds APP_STAGE 1024-byte limit.")
+    if len(payload) == 0 or len(payload) > 3072:
+        print(f"Error: Payload size {len(payload)} bytes exceeds APP_STAGE 3072-byte limit.")
         sys.exit(1)
 
     frame = b"\x02" + len(payload).to_bytes(2, "little") + payload + b"\x03"

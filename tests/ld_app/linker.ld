@@ -2,7 +2,7 @@ ENTRY(_start)
 
 MEMORY
 {
-    RAM (rwx) : ORIGIN = 0x20001800, LENGTH = 2K
+    RAM (rwx) : ORIGIN = 0x20000800, LENGTH = 3K
 }
 
 _estack = ORIGIN(RAM) + LENGTH(RAM);
