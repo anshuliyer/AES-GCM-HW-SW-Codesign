@@ -9,16 +9,15 @@ MEMORY
 
     /* 8KB / 16KB Embedded SRAM (Stack, Heap, Data) */
     RAM   (rwx) : ORIGIN = 0x20000000, LENGTH = 2K
-    LD_APP (rwx) : ORIGIN = 0x20000800, LENGTH = 3K
-    APP_STAGE (rwx) : ORIGIN = 0x20001400, LENGTH = 3K
+    LD_APP (rwx) : ORIGIN = 0x20000800, LENGTH = 6K
 }
 
 /* Initial Stack Pointer positioned at the top of RAM */
 _estack = ORIGIN(RAM) + LENGTH(RAM);
 _ld_app_begin = ORIGIN(LD_APP);
 _ld_app_end = ORIGIN(LD_APP) + LENGTH(LD_APP);
-_app_stage_begin = ORIGIN(APP_STAGE);
-_app_stage_end = ORIGIN(APP_STAGE) + LENGTH(APP_STAGE);
+_app_stage_begin = ORIGIN(LD_APP);
+_app_stage_end = ORIGIN(LD_APP) + LENGTH(LD_APP);
 
 
 SECTIONS
